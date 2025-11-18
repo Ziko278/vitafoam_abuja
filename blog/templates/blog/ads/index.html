@@ -1,0 +1,127 @@
+{% extends 'site_admin/layout.html' %}
+{% block 'page' %} Setup {% endblock %}
+{% block 'subpage' %} Site Banner {% endblock %}
+{% load static %}
+{% load humanize %}
+{% block 'main' %}
+<div class="col-12">
+    <div class="card recent-sales overflow-auto">
+        <div class="filter">
+            <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                <li class="dropdown-header text-start">
+                    <h6>Action</h6>
+                </li>
+
+                <li><a class="dropdown-item" href="#">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#verticalycentered">Add Advert</button>
+                </a></li>
+            </ul>
+        </div>
+
+        <div class="card-body">
+            <h5 class="card-title">Adverts</h5>
+            <table class="table table-borderless datatable">
+                <thead>
+                <tr>
+                    <th scope="col">#</th>
+					<th scope="col">Store Name</th>
+                    <th scope="col">Category</th>
+					<th scope="col">Link</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Views/Clicks</th>
+                    <th scope="col" class="text-center">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% if ads_list %}
+                {% for ads in ads_list %}
+                <tr>
+                    <th scope="row"><a href="#">{{ forloop.counter }}</a></th>
+                    <td style="padding-left:20px">{{ ads.store|title }}</td>
+                    <td style="padding-left:20px">{{ ads.category|title }}</td>
+					<td style="padding-left:20px">{{ ads.url|lower}}</td>
+                    <td style="padding-left:20px"><img src="/media/{{ads.image}}" style="width:200px;height:120px"></td>
+                    <td style="padding-left:20px">{{ ads.no_of_views }} / {{ ads.no_of_clicks }}</td>
+                    <td class="text-center">
+                        
+                        <a href="{% url 'blog_ads_edit' ads.id %}" class="btn btn-primary">Edit</a>
+						<a href="{% url 'blog_ads_delete' ads.id %}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                    <tr><td colspan="10"><h3 class="text-center">No Available Ads</h3></td></tr>
+                {% endif %}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<form method="POST" action="{% url 'blog_ads_create' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="modal fade" id="verticalycentered" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Advert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-floating">
+                        {{ form.store }}
+                        <label for="floatingName">Store Name<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.title }}
+                        <label for="floatingName">Advert Title<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.category }}
+                        <label for="floatingName">Advert Category<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+                    <div class="form-floating">
+                        {{ form.description }}
+                        <label for="floatingName">Advert Description<span style="color:red"><b>*</b></span></label><br />
+                    </div><br />
+					
+					<div class="form-floating">
+                        {{ form.tag }}
+                        <label for="floatingName">Advert Tags<span style="color:red"><b>*</b></span></label><br />
+                    </div><br />
+
+                    <div class="form-floating">
+                        {{ form.image }}
+                        <label for="floatingName">Advert Image<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.url }}
+                        <label for="floatingName">Advert URL<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+                    <div class="form-floating">
+                        {{ form.status }}
+                        <label for="floatingName">Advert Status<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+
+{% endblock %}

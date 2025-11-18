@@ -1,0 +1,70 @@
+{% extends 'site_admin/layout.html' %}
+{% block 'page' %} Tag {% endblock %}
+{% block 'subpage' %} Create {% endblock %}
+{% load static %}
+{% load humanize %}
+{% block 'main' %}
+
+<form method="POST" action="" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="moda" id="largeModal" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Post </h5>
+                </div>
+                <div class="modal-body">
+					<div class="row">
+						<div class="form-floating col-md-6">
+							{{ form.category }}
+							<label for="floatingName">Post Category <span style="color:red"><b>*</b></span></label>
+						</div><br />
+
+						<div class="form-floating col-md-6">
+							{{ form.tag }}
+							<label for="floatingName">Post Tag</label>
+						</div><br />
+						
+						<div class="form-floating col-md-6">
+							{{ form.title }}
+							<label for="floatingName">Post Title <span style="color:red"><b>*</b></span></label>
+						</div><br />
+
+						<div class="form-floating col-md-6">
+							{{ form.status }}
+							<label for="floatingName col-md-6">Post Status</label>
+						</div><br />
+						
+						<div class="form-floating col-md-6">
+							{{ form.description }}
+							<label for="floatingName">Post Description <span style="color:red"><b>*</b></span></label>
+						</div><br />
+
+						<div class="form-floating col-md-6">
+							{{ form.image }}
+							<label for="floatingName">Post Image</label>
+						</div><br />
+					</div>
+					
+					<div class="">
+
+						  <h5 class="card-title">Post Detail</h5>
+
+						  <!-- TinyMCE Editor -->
+						  <textarea class="tinymce-editor" name="blog_detail" required>
+							
+						  </textarea><!-- End TinyMCE Editor -->
+
+					</div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{%endblock %}
+

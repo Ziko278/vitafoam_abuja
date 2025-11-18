@@ -1,0 +1,69 @@
+{% extends 'site_admin/layout.html' %}
+{% block 'page' %} Tag {% endblock %}
+{% block 'subpage' %} Create {% endblock %}
+{% load static %}
+{% load humanize %}
+{% block 'main' %}
+
+<form method="POST" action="" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="moda" id="verticalycentered" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Advert</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-floating">
+                        {{ form.store }}
+                        <label for="floatingName">Store Name<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.title }}
+                        <label for="floatingName">Advert Title<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.category }}
+                        <label for="floatingName">Advert Category<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+                    <div class="form-floating">
+                        {{ form.description }}
+                        <label for="floatingName">Advert Description<span style="color:red"><b>*</b></span></label><br />
+                    </div><br />
+					
+					<div class="form-floating">
+                        {{ form.tag }}
+                        <label for="floatingName">Advert Tags<span style="color:red"><b>*</b></span></label><br />
+                    </div><br />
+
+                    <div class="form-floating">
+                        {{ form.image }}
+                        <label for="floatingName">Advert Image<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+					
+					<div class="form-floating">
+                        {{ form.url }}
+                        <label for="floatingName">Advert URL<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+                    <div class="form-floating">
+                        {{ form.status }}
+                        <label for="floatingName">Advert Status<span style="color:red"><b>*</b></span></label><br />
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{%endblock %}
+

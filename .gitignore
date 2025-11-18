@@ -1,0 +1,8 @@
+# created by virtualenv automatically
+
+db.sqlite3
+vitastore/settings.py
+
+__pycache__/
+*.py[cod]
+vitastore/__pycache__/

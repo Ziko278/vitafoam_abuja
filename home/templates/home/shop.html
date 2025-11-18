@@ -1,0 +1,275 @@
+{% extends 'home/layout.html' %}
+{% load static %}
+{% load humanize %}
+{% block 'main' %}
+
+    <!-- Breadcrumb Section Begin -->
+    <section class="breadcrumb-option" style="padding:10px">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb__text">
+                        <h4>Shop</h4>
+                        <div class="breadcrumb__links">
+                            <a href="{% url 'home' %}">Home</a>
+                            <span>Shop</span> - 
+							<span>{{ filter|capfirst }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Shop Section Begin -->
+    <section class="shop spad" style="padding-top:30px">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="shop__sidebar">
+                        <div class="shop__sidebar__search">
+                            <form action="{% url 'pre-search' %}">
+                                <input type="text" required name="search" autocomplete="off" placeholder="Search...">
+                                <button type="submit"><i class="fa fa-search"></i></button>
+                            </form>
+                        </div>
+                        <div class="shop__sidebar__accordion">
+                            <div class="accordion" id="accordionExample">
+                                <div class="card">
+                                    <div class="card-heading">
+                                        <a data-toggle="collapse" data-target="#collapseOne">Categories</a>
+                                    </div>
+                                    <div id="collapseOne" class="collapse" data-parent="#accordionExample">
+                                        <div class="card-body">
+                                            <div class="shop__sidebar__categories">
+                                                <ul class="nice-scroll">
+                                                    <li><a href="{% url 'shop' 'all' %}">All </a></li>
+                                                    {% for category in category_list %}
+                                                    <li><a href="{% url 'shop' category.title %}">{{ category.title|capfirst}} ({{category.no_of_product}})</a></li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+
+                    <div class="row">
+                    {% for product in product_list %}
+					{% if product.has_variant %}
+						<div class="col-lg-3 col-md-6 col-sm-6 col-md-6 col-sm-6 mix {{product.category.title}}">
+							<div class="product__item">
+								<a href="{% url 'shop-detail' product.first_variant.slug product.first_variant.id %}">
+									<div class="product__item__pic set-bg" data-setbg="/media/{{product.image}}" style="height:200px">
+									</div>
+								</a>
+
+								<div class="product__item__text">
+									<h6>{{product.name|capfirst}}</h6>
+									<a class="add-cart" price="{{product.start_price|floatformat}}" pk="{{product.first_variant.id}}" status="o">{% if not product.first_variant.id in request.session.cart %} + Add To Cart {% else %} Remove From Cart {% endif %}</a>
+
+									<h5>{% if product.start_price == product.end_price %} N{{ product.end_price|floatformat|intcomma }} {% else %}  N{{ product.start_price|floatformat|intcomma }} -  N{{ product.end_price|floatformat|intcomma }} {% endif %}</h5>
+										
+								</div>
+							</div>
+							<div style="margin-top:-15px;">
+								{% if product.has_many_variant %}
+								<select onchange="location=this.value;" style="width:350px;position:relative;top:-100px" >
+									<option value=''>------ SELECT SIZE -----</option>
+
+									{% for variant in product.all_variants %}
+										<option value="{% url 'shop-detail' variant.slug variant.id %}">{{variant.size|upper }} - N{{ variant.price|floatformat|intcomma }} </option>
+									{% endfor %}
+								</select>
+								<br />
+						
+								{% endif %}
+							</div>
+						</div>
+						
+					{% endif %}
+                {% endfor %}
+                    </div>
+                    <div class="text-center" style="background:grey;padding-bottom:10px"><br />
+                        <span class="step-links"><b>
+                            {% if page_obj.has_previous %}
+                                <a href = "?page=1">&laquo; first</a>
+                                <a href="?page={{ page_obj.previous_page_number }} "> previous </a>
+                            {% endif %}
+
+                            <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+                            {% if page_obj.has_next %}
+                                <a href = "?page={{ page_obj.next_page_number }} " style="margin:10px">next</a>
+                                <a href="?page={{ page_obj.paginator.num_pages }} "> last &raquo; </a>
+                            {% endif %}
+                        </b></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Shop Section End -->
+
+{% if sponsored_product_list %}
+
+    <section>
+        <div class="nav" style="display: none;">
+      <div class="nav-toggle-handle">
+
+      </div>
+      <ul>
+
+      </ul>
+    </div>
+    <div class="slider-container">
+
+
+      <div id="fixedWidth_wrapper">
+        <h3 style="padding:20px;font-weight:bolder">
+          Sponsored Products
+        </h3>
+
+        <div class="fixedWidth" id="fixedWidth">
+                {% for product in sponsored_product_list %}
+
+                  <a href="{{product.url }}" target="_blank" style="text-decoration:none;color:black">
+                          <div class="item">
+                                <div class="img img-" style="background:white">
+                                  <img style="width:100%;height:150px" src="/media/{{product.image}}" />
+                                </div>
+                                <p style="text-align:center">
+                                  <b>{{product|title }} </b>
+                                </p>
+                          </div>
+                  </a>
+                {% endfor %}
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+<script>
+
+    var doc = document,
+      slideList = doc.querySelectorAll('.slider-container > div'),
+      pageNavContainer = doc.querySelector('.nav'),
+      pageNav = doc.querySelector('.nav ul'),
+
+      divider = window.innerHeight / 2,
+      scrollTimer,
+      resizeTimer;
+
+    if (window.addEventListener) {
+    window.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+
+      scrollTimer = setTimeout(function () {
+        [].forEach.call(slideList, function (el) {
+          var rect = el.getBoundingClientRect(),
+              navLink = pageNav.querySelector('[href="#' + el.id + '"]');
+          if (rect.top <= divider && rect.bottom > divider) {
+            if (navLink.className !== 'active') { navLink.className = 'active'; }
+          } else {
+            if (navLink.className !== '') { navLink.className = ''; }
+          }
+        });
+      }, 100);
+    });
+
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(function () {
+        divider = window.innerHeight / 2;
+      }, 100);
+    });
+
+    pageNav.addEventListener('click', function () {
+      var classN = pageNavContainer.className;
+      if (classN.indexOf(' active') > 0) { pageNavContainer.className = classN.replace(' active', ''); }
+    });
+    }
+ var mobile = 'false',
+      isTestPage = false,
+      isDemoPage = false,
+      classIn = 'jello',
+      classOut = 'rollOut',
+      speed = 400,
+      doc = document,
+      win = window,
+      ww = win.innerWidth || doc.documentElement.clientWidth || doc.body.clientWidth,
+      fw = getFW(ww),
+      initFns = {},
+      sliders = new Object(),
+      edgepadding = 50,
+      gutter = 10;
+
+    function getFW (width) {
+    var sm = 400, md = 900, lg = 1400;
+    return width < sm ? 150 : width >= sm && width < md ? 200 : width >= md && width < lg ? 300 : 400;
+    }
+    window.addEventListener('resize', function() { fw = getFW(ww); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.3/min/tiny-slider.js"></script>
+    <script>
+
+    // <script type="module">
+    // import { tns } from '../src/tiny-slider.js';
+
+    var options = {
+
+    'fixedWidth': {
+      container: '',
+      fixedWidth: fw,
+          arrowKeys: true,
+          mouseDrag: true,
+          touch: true,
+          edgePadding: edgepadding,
+          gutter: gutter,
+          controls: false,
+          nav: false,
+
+    },
+
+    };
+ for (var i in options) {
+    var item = options[i];
+    item.container = '#' + i;
+    item.swipeAngle = false;
+    if (!item.speed) { item.speed = speed; }
+
+    if (doc.querySelector(item.container)) {
+      sliders[i] = tns(options[i]);
+
+      // call test functions
+      if (isTestPage && initFns[i]) { initFns[i](); }
+
+
+
+    // test responsive pages
+    } else if (i.indexOf('responsive') >= 0) {
+      if (isTestPage && initFns[i]) { initFns[i](); }
+    }
+    }
+
+    // goto
+    if (doc.querySelector('#base_wrapper')) {
+    var goto = doc.querySelector('#base_wrapper .goto-controls'),
+        gotoBtn = goto.querySelector('.button'),
+        gotoInput = goto.querySelector('input');
+
+    gotoBtn.onclick = function (event) {
+      var index = gotoInput.value;
+      sliders['base'].goTo(index);
+    };
+    }
+    </script>
+    </section>
+{% endif %}
+
+{%endblock %}

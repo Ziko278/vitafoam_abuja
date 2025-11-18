@@ -1,0 +1,96 @@
+{% extends 'site_admin/layout.html' %}
+{% block 'page' %} Dashboard {% endblock %}
+{% block 'subpage' %} Dashboard {% endblock %}
+{% load static %}
+{% load humanize %}
+{% block 'main' %}
+<style>
+	p {
+		padding-left:15px;
+		font-family:cursive
+	}
+	
+	label {
+		color: orange
+	}
+</style>
+<section class="section">
+  <div class="row">
+
+	<div class="col-lg-12">
+
+	  <div class="card">
+		<div class="card-body">
+		  <h5 class="card-title">EVENT DETAILS	<a style="float:right" href="{% url 'event_edit' event.pk %}" class="btn btn-outline-primary">Edit</a>
+		   <a style="float:right" href="{% url 'event_delete' event.pk %}" class="btn btn-outline-danger"> Delete</a></h5>
+
+		  <!-- Advanced Form Elements -->
+		  <form action="" method="POST" enctype="multipart/form-data">
+		  {% csrf_token %}
+			
+			<div class="row mb-3">
+			
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Title</label>
+				  <p>{{event.title}}
+				</div>
+			  </div>
+			  
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Category</label>
+				  <p>{{event.category}}</p>
+				</div>
+			  </div>
+
+			  
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Type</label>
+				  <p>{{event.event_type|upper}}</p>
+				</div>
+			  </div>
+			  
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Status</label>
+				  <p>{{event.status|upper}}</p>
+				</div>
+			  </div>
+			  
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Description</label>
+				  <p>{{event.description}}</p>
+				</div>
+			  </div>
+			  
+			  <div class="col-sm-6">
+				<div class="">
+				  <label for="floatingInput">Event Cover Image</label>
+				  <p><img src="/media/{{event.image}}" style="height:120px;width:100%" /></p>
+				</div>
+			  </div>
+			  
+			  <div class="col-sm-12">
+				<div class="">
+				  <label for="floatingInput">Full Details</label>
+				  <p>{{event.main_content|safe}}</p>
+				</div>
+			  </div>			
+			  
+			  
+			</div>
+
+		
+
+		  </form><!-- End General Form Elements -->
+
+		</div>
+	  </div>
+
+	</div>
+  </div>
+</section>
+{%endblock %}
