@@ -101,7 +101,7 @@
                             <h4>{{ variant.product.name|title }} {% if variant.size %} - {{ variant.size|upper }} {% endif %}</h4>
 
                             <h3>N{{ variant.price|floatformat|intcomma }}</h3>
-                            <p>{{ variant.product.description }}</p>
+                            <p>{{ variant.product.description|safe }}</p>
 
                             <div class="product__details__cart__option">
                                 <a class="primary-btn add-cart" style="color:white" price="{{variant.price|floatformat}}" pk="{{variant.id}}">{% if not variant.id in request.session.cart %} + Add To Cart {% else %} Remove From Cart {% endif %}</a>
