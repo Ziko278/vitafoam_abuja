@@ -91,38 +91,26 @@ src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"
 
         <div class="container">
             <div class="row" >
-                <div class="col c-lg-3ol-md-3">
+                <div class="col-lg-2 col-md-2">
                     <div class="header__logo" style="padding:15px">
                         <a href="{% url 'home' %}"><img src="/media/{{site_info.logo}}" style="height:60px;width:120px" alt=""></a>
                     </div>
                 </div>
-                <div class="col-lg-6 col-md-6">
+                <div class="col-lg-8 col-md-8">
                     <nav class="header__menu mobile-menu">
                         <ul>
                             <li class="active"><a href="{% url 'home' %}">Home</a></li>
                             <li><a href="{% url 'shop' 'all' %}">Shop</a></li>
-                            <li><a href="#">{{site_info.name|capfirst}}</a>
-                                <ul class="dropdown">
-                                    <li style="padding-left:20px"><a href="{% url 'about' %}">About Us</a></li>
-                                    <li style="padding-left:20px"><a href="{% url 'contact' %}">Contact us</a></li>
-                                </ul>
-                            </li>
-
-                            <li><a href="#">Categories</a>
-                                <ul class="dropdown">
-                                    {% for cat in full_cate_list %}
-                                    <li style="padding-left:20px"><a href="{% url 'shop' cat.title %}">{{ cat.title|capfirst }}</a></li>
-                                    {% endfor %}
-                                </ul>
-                            </li>
-                            </li>
-                            <li><a href="{% url 'cart' %}">Cart (<span class="cart_item_count">{% if request.session.cart %} {{ request.session.cart|length }} {% else %} 0 {% endif %}</span>)</a></li>
-				<li><i class="fa fa-phone" style="font-size:20px;text-shadow:2px 2px black;color:grey;display:inline"></i> <a style="display:inline" href="tel:{{site_info.mobile_1}}">{{site_info.mobile_1}}</a></li>
+                            <li><a href="{% url 'shop' 'Mattress' %}">Mattress</a></li>
+                            <li><a href="{% url 'shop' 'Pillows' %}">Pillows</a></li>
+                            <li class=""><a href="{% url 'contact' %}">Contact</a></li>
+                            <li class=""><a href="{% url 'blog' %}">Blog</a></li>
+                            <li><i class="fa fa-phone" style="font-size:20px;text-shadow:2px 2px black;color:grey;display:inline"></i> <a style="display:inline" href="tel:{{site_info.mobile_1}}">{{site_info.mobile_1}}</a></li>
 
                         </ul>
                     </nav>
                 </div>
-                <div class="col-lg-3 col-md-3">
+                <div class="col-lg-2 col-md-2">
                     <div class="header__nav__option">
                         <a href="#" class="search-switch"><img src="{% static 'home/images/icon/search.png' %}" alt=""></a>
                         <a href="{% url 'cart' %}"><img src="{% static 'home/images/icon/cart.png' %}" alt=""> <span class="cart_item_count">{% if request.session.cart %} {{ request.session.cart|length }} {% else %} 0 {% endif %}</span></a>

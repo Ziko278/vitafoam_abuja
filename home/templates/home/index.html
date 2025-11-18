@@ -7,6 +7,162 @@
  {%endblock %}
 {% block 'main' %}
 <link href="http://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.css" rel="stylesheet">
+
+<style>
+/* Features Carousel Styles */
+.features-carousel {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 0;
+    background: linear-gradient(180deg, rgba(255,140,0,0.1) 0%, rgba(255,165,0,0.05) 100%);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.features-slide {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.features-slide.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.feature-item-modern {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 40px;
+    background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(255, 140, 0, 0.4);
+    transition: all 0.3s ease;
+    border: 3px solid #ff6b00;
+}
+
+.feature-item-modern:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255, 140, 0, 0.6);
+    background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+}
+
+.feature-text {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.feature-text h4 {
+    font-family: 'san-serif';
+    color: white;
+    font-size: 22px;
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4),
+                 -1px -1px 2px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.feature-icon {
+    flex-shrink: 0;
+}
+
+.feature-icon i {
+    font-size: 70px;
+    color: white;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.5));
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.feature-item-modern:hover .feature-icon i {
+    transform: scale(1.15) rotate(5deg);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.carousel-dots {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.carousel-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+    background: orange;
+    width: 30px;
+    border-radius: 6px;
+}
+
+/* Buy Right Image Carousel */
+.image-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    height: 250px;
+}
+
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-image.active {
+    opacity: 1;
+}
+
+.carousel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Category Grid Fix */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 991px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.banner__item {
+    height: 100%;
+}
+</style>
+
    <!-- Hero Section Begin -->
     <section class="hero" style="background:grey">
         <div class="hero__slider owl-carousel">
@@ -42,37 +198,69 @@
 <!-- Banner Section Begin -->
     <section class="banner spad" style="margin-top:-50px">
         <div class="container">
-			<div class="row" style="font-family:san-serif">
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="about__item">
-						<p class="text-center"><i class="fa fa-ambulance" style="font-size:40px;color:orange"></i></p>
-                        <h4 style="font-family:san-serif;text-shadow:1px 1px orange">SAME DAY DELIVERY FOR ORDERS WITHIN ABUJA ONLY</h4>
-                        
+            <!-- Features Carousel -->
+            <div class="features-carousel">
+                <div class="features-slide active">
+                    <div class="col-lg-12">
+                        <div class="feature-item-modern">
+                            <div class="feature-text">
+                                <h4>SAME DAY DELIVERY FOR ORDERS WITHIN ABUJA ONLY</h4>
+                            </div>
+                            <div class="feature-icon">
+                                <i class="fa fa-ambulance"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="about__item">
-						<p class="text-center"><i class="fa fa-gift" style="font-size:40px;color:orange"></i></p>
-                        <h4 style="font-family:san-serif;text-shadow:1px 1px orange">N5,000 ON ALL DELIVERY FOR ORDERS WITHIN ABUJA</h4>
-                        
+
+                <div class="features-slide">
+                    <div class="col-lg-12">
+                        <div class="feature-item-modern">
+                            <div class="feature-text">
+                                <h4>N5,000 ON ALL DELIVERY FOR ORDERS WITHIN ABUJA</h4>
+                            </div>
+                            <div class="feature-icon">
+                                <i class="fa fa-gift"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="about__item">
-					<p class="text-center"><i class="fa fa-money" style="font-size:40px;color:orange"></i></p>
-                        <h4 style="font-family:san-serif;text-shadow:1px 1px orange">FLEXIBLE PAYMENT ONLINE OR ON DELIVERY OF ORDERS</h4>
+
+                <div class="features-slide">
+                    <div class="col-lg-12">
+                        <div class="feature-item-modern">
+                            <div class="feature-text">
+                                <h4>FLEXIBLE PAYMENT ONLINE OR ON DELIVERY OF ORDERS</h4>
+                            </div>
+                            <div class="feature-icon">
+                                <i class="fa fa-money"></i>
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <div class="carousel-dots">
+                    <span class="carousel-dot active" data-slide="0"></span>
+                    <span class="carousel-dot" data-slide="1"></span>
+                    <span class="carousel-dot" data-slide="2"></span>
                 </div>
             </div>
-            <div class="row">
-				<h2 style="font-family:cursive;margin:auto;margin-bottom:20px;"><b><i>Shop by Category </i></b></h2>
+
+            <!-- Category Grid -->
+            <div class="row" style="margin-top: 40px;">
+                <div class="col-12">
+                    <h2 style="font-family:cursive;text-align:center;margin-bottom:30px;"><b><i>Shop by Category</i></b></h2>
+                </div>
+            </div>
+
+            <div class="category-grid">
                 {% for category in category_list %}
-                <div {% if forloop.counter == 1 %} class="col-lg-7 offset-lg-4" {% elif forloop.counter == 2 %} class="col-lg-5" {% else %} class="col-lg-7" {% endif %}>
-                    <div {% if forloop.counter == 1 %} class="banner__item" {% elif forloop.counter == 2 %} class="banner__item banner__item--middle" {% else %} class="banner__item banner__item--last" {% endif %} >
+                <div>
+                    <div class="banner__item">
                         <div class="banner__item__pic">
-							<a href="{% url 'shop' category.title %}">
-								<img src="/media/{{category.image}}" alt="" style="width:350px;height:200px">
-							</a>	
+                            <a href="{% url 'shop' category.title %}">
+                                <img src="/media/{{category.image}}" alt="" style="width:100%;height:200px;object-fit:cover;border-radius:8px;">
+                            </a>
                         </div>
                         <div class="banner__item__text">
                             <h2>{{category.title}}</h2>
@@ -87,27 +275,35 @@
     <!-- Banner Section End -->
 
 
-	<section class="text-center" style="min-height:350px;background:orange;width:90%;margin-left:5%;padding:30px;border-radius:10px">
-	<a href="{% url 'select_weight' %}">
+	<section class="text-center" style="min-height:350px;background:linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);width:90%;margin-left:5%;padding:30px;border-radius:15px;box-shadow:0 10px 40px rgba(255,140,0,0.3)">
+	<a href="{% url 'select_weight' %}" style="text-decoration:none;">
 	    <div class="row">
-		<div class="col-md-7">
-		    <h2 style="font-weight:bold;font-size:40px;margin-top:40px"2><span style="margin-right:15px"><i class="fa fa-check"></i></span><span style="color:white"><b>Buy Right</b></span></h2>
-		    <br />
-		    <p style="color:white;font-size:20px">So many mattress to choose from!<br>
-			Let’s help you choose the best one for you.</p>
-		    <br />
-			<a style="margin-bottom:40px;color:white;padding:10px;border-radius:5px;border:1px solid white" href="{% url 'select_weight' %}">CLICK TO FIND THE RIGHT MATTRESS</a>
-<br />
-		</div>
-		<div class="col-md-5">
-			<a href="{% url 'select_weight' %}">
-			<img src="https://vitafoamabuja.com.ng/media/images/product/vitagrand2x-510x510.jpg" style="height:250px;width:100%;margin-top:30px;border-radius:10px" />
-                	</a>
-		</div>
- 
+            <div class="col-md-7">
+                <h2 style="font-weight:bold;font-size:40px;margin-top:40px"><span style="margin-right:15px"><i class="fa fa-check"></i></span><span style="color:white"><b>Buy Right</b></span></h2>
+                <br />
+                <p style="color:white;font-size:20px">So many mattress to choose from!<br>
+                Let's help you choose the best one for you.</p>
+                <br />
+                <a style="margin-bottom:40px;color:white;padding:15px 30px;border-radius:8px;border:2px solid white;display:inline-block;font-weight:600;transition:all 0.3s ease;background:rgba(255,255,255,0.1)" href="{% url 'select_weight' %}" onmouseover="this.style.background='white';this.style.color='orange'" onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.color='white'">CLICK TO FIND THE RIGHT MATTRESS</a>
+                <br />
+            </div>
+            <div class="col-md-5">
+                <div class="image-carousel">
+                    <div class="carousel-image active">
+                        <img src="https://vitafoamabuja.com.ng/media/images/product/vitagrand2x-510x510.jpg" alt="Vita Grand Mattress" />
+                    </div>
+                    <div class="carousel-image">
+                        <img src="https://vitafoamabuja.com.ng/media/images/product/spring-firm2x-510x510.jpg" alt="Spring Firm Mattress" />
+                    </div>
+                    <div class="carousel-image">
+                        <img src="https://vitafoamabuja.com.ng/media/images/product/Sizzler-510x316.jpg" alt="Sizzler Mattress" />
+                    </div>
+                </div>
+            </div>
 	    </div>
 		</a>
 	</section>
+
     <!-- Product Section Begin -->
     <section class="product spad">
         <div class="container">
@@ -136,7 +332,7 @@
 									<a class="add-cart" price="{{product.start_price|floatformat}}" pk="{{product.first_variant.id}}" status="o">{% if not product.first_variant.id in request.session.cart %} + Add To Cart {% else %} Remove From Cart {% endif %}</a>
 
 									<h5>{% if product.start_price == product.end_price %} N{{ product.end_price|floatformat|intcomma }} {% else %}  N{{ product.start_price|floatformat|intcomma }} -  N{{ product.end_price|floatformat|intcomma }} {% endif %}</h5>
-										
+
 								</div>
 							</div>
 							<div style="margin-top:-15px;">
@@ -149,11 +345,11 @@
 									{% endfor %}
 								</select>
 								<br />
-						
+
 								{% endif %}
 							</div>
 						</div>
-						
+
 					{% endif %}
                 {% endfor %}
             </div>
@@ -165,15 +361,15 @@
     <section>
 	<div class="nav" style="display: none;">
       <div class="nav-toggle-handle">
-            
+
       </div>
       <ul>
-        
+
       </ul>
     </div>
     <div class="slider-container">
 
-        
+
       <div id="fixedWidth_wrapper">
         <h3 style="padding:20px;font-weight:bolder">
           Sponsored Products
@@ -192,7 +388,7 @@
 				</p>
 			  </div>
 		  </a>
-		{% endfor %}          
+		{% endfor %}
     </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
     <script>
@@ -257,7 +453,7 @@
     return width < sm ? 150 : width >= sm && width < md ? 200 : width >= md && width < lg ? 300 : 400;
     }
     window.addEventListener('resize', function() { fw = getFW(ww); });
-    </script> 
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.3/min/tiny-slider.js"></script>
     <script>
 
@@ -265,7 +461,7 @@
     // import { tns } from '../src/tiny-slider.js';
 
     var options = {
-   
+
     'fixedWidth': {
       container: '',
       fixedWidth: fw,
@@ -276,9 +472,9 @@
 	  gutter: gutter,
 	  controls: false,
 	  nav: false,
-	  
+
     },
-    
+
     };
 
     for (var i in options) {
@@ -293,7 +489,7 @@
       // call test functions
       if (isTestPage && initFns[i]) { initFns[i](); }
 
-      
+
 
     // test responsive pages
     } else if (i.indexOf('responsive') >= 0) {
@@ -315,4 +511,59 @@
     </script>
     </section>
 {% endif %}
+
+<script>
+// Features Carousel
+(function() {
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.features-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+    }
+
+    // Auto advance every 3 seconds
+    setInterval(nextSlide, 3000);
+
+    // Dot click handlers
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            currentSlide = index;
+            showSlide(currentSlide);
+        });
+    });
+})();
+
+// Buy Right Image Carousel
+(function() {
+    let currentImage = 0;
+    const images = document.querySelectorAll('.carousel-image');
+    const totalImages = images.length;
+
+    function showImage(index) {
+        images.forEach(img => img.classList.remove('active'));
+        images[index].classList.add('active');
+    }
+
+    function nextImage() {
+        currentImage = (currentImage + 1) % totalImages;
+        showImage(currentImage);
+    }
+
+    // Auto advance every 4 seconds
+    setInterval(nextImage, 4000);
+})();
+</script>
+
 {%endblock %}
