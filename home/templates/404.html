@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends 'home/layout.html' %}
+{% block 'main' %}
+<section style="text-align:center;padding:80px 20px">
+    <h1 style="font-size:80px;color:orange;font-weight:900">404</h1>
+    <h2 style="margin-bottom:20px">Page Not Found</h2>
+    <p style="color:#666;margin-bottom:30px">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="/" style="background:orange;color:white;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:700">Back to Home</a>
+</section>
+{% endblock %}

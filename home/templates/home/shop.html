@@ -1,6 +1,17 @@
 {% extends 'home/layout.html' %}
 {% load static %}
 {% load humanize %}
+{% block 'page_title' %}{% if filter == 'all' %}Shop All Mattresses in Abuja{% else %}{{ filter|capfirst }} in Abuja | Buy Original Vitafoam{% endif %}{% endblock %}
+{% block 'page_description' %}{% if filter == 'all' %}Browse all genuine Vitafoam mattresses in Abuja. All sizes available. Best prices with same day delivery.{% else %}Shop genuine {{ filter|capfirst }} from Vitafoam Abuja. Fast same-day delivery across Abuja.{% endif %}{% endblock %}
+
+{% block 'canonical' %}
+<link rel="canonical" href="https://www.vitafoamabuja.com.ng/shop/{{ filter }}">
+{% endblock %}
+
+{% block 'og_title' %}{% if filter == 'all' %}Shop All Mattresses in Abuja{% else %}{{ filter|capfirst }} in Abuja | Vitafoam Abuja{% endif %}{% endblock %}
+{% block 'og_description' %}{% if filter == 'all' %}Browse all genuine Vitafoam mattresses in Abuja. Best prices with same day delivery.{% else %}Shop genuine {{ filter|capfirst }} from Vitafoam Abuja. Fast same-day delivery.{% endif %}{% endblock %}
+{% block 'og_url' %}https://www.vitafoamabuja.com.ng/shop/{{ filter }}{% endblock %}
+
 {% block 'main' %}
 
     <!-- Breadcrumb Section Begin -->

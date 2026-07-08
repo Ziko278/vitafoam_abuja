@@ -9,6 +9,8 @@ class CategoryModel(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
     image = models.FileField(upload_to='images/category')
+    seo_title = models.CharField(max_length=70, blank=True)
+    seo_description = models.CharField(max_length=160, blank=True)
 
     def __str__(self):
         return self.title.upper()
@@ -33,7 +35,8 @@ class ProductModel(models.Model):
     image = models.FileField(upload_to='images/product')
     keys = models.TextField(null=True, blank=True)
     weight = models.ForeignKey(ProductWeightModel, on_delete=models.SET_NULL, null=True, blank=True)
-   
+    seo_title = models.CharField(max_length=70, blank=True)
+    seo_description = models.CharField(max_length=160, blank=True)
 
     def save(self, *args, **kwargs):
         keys = "{} {} {}".format(self.name, self.category.title, self.description)

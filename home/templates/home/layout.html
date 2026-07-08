@@ -1,21 +1,48 @@
-<!DOCTYPE html> {% load static %} <html lang="en">
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="We supplier quality vitafoam mattress in abuja">
-    <meta name="keywords" content="Mattress Vitafoam bed sleep rest furniture orthopedic lifestyle sofa">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<meta name="google-site-verification" content="Eb7KJrhqhLLYEAPvoZw9OG0aTgRoIQpZmfBTCmh_KAs" />
 
-    <title>Vitafoam Abuja - {% if site_title %} {{ site_title|title }} {% else %} Vitafoam Shop {% endif %}</title>
-	<meta name="google-site-verification" content="6bo7yY1O4GNkpQqnPgk66xx2fv6FO4354ZA7Z9e8qcE" />
+    <!-- Primary Meta -->
+    <title>{% block 'page_title' %}Buy Vitafoam Mattress in Abuja | Same Day Delivery{% endblock %} | {{ site_info.name|title }}</title>
+    <meta name="description" content="{% block 'page_description' %}Shop genuine Vitafoam mattresses in Abuja. All sizes available. Best prices. Same day delivery. Pay on delivery available.{% endblock %}">
+    <meta name="keywords" content="{% block 'page_keywords' %}buy vitafoam mattress abuja, mattress store abuja, same day delivery mattress abuja, vitafoam abuja{% endblock %}">
+
+    <!-- Canonical -->
+    {% block 'canonical' %}
+    <link rel="canonical" href="https://www.vitafoamabuja.com.ng/">
+    {% endblock %}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="{% block 'og_type' %}website{% endblock %}">
+    <meta property="og:title" content="{% block 'og_title' %}Buy Vitafoam Mattress in Abuja | Same Day Delivery{% endblock %}">
+    <meta property="og:description" content="{% block 'og_description' %}Shop genuine Vitafoam mattresses in Abuja. All sizes available. Best prices. Same day delivery.{% endblock %}">
+    <meta property="og:image" content="{% block 'og_image' %}https://www.vitafoamabuja.com.ng/static/home/images/main.jpg{% endblock %}">
+    <meta property="og:url" content="{% block 'og_url' %}https://www.vitafoamabuja.com.ng/{% endblock %}">
+    <meta property="og:site_name" content="{{ site_info.name|title }}">
+    <meta property="og:locale" content="en_NG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block 'twitter_title' %}Buy Vitafoam Mattress in Abuja | Same Day Delivery{% endblock %}">
+    <meta name="twitter:description" content="{% block 'twitter_description' %}Shop genuine Vitafoam mattresses in Abuja. All sizes available. Best prices. Same day delivery.{% endblock %}">
+    <meta name="twitter:image" content="{% block 'twitter_image' %}https://www.vitafoamabuja.com.ng/static/home/images/main.jpg{% endblock %}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/media/{{ site_info.logo }}">
+
+    <!-- Google Site Verification -->
+    <meta name="google-site-verification" content="Eb7KJrhqhLLYEAPvoZw9OG0aTgRoIQpZmfBTCmh_KAs">
+    <meta name="google-site-verification" content="6bo7yY1O4GNkpQqnPgk66xx2fv6FO4354ZA7Z9e8qcE">
+
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
-    rel="stylesheet">
-	<meta name="google-site-verification" content="Eb7KJrhqhLLYEAPvoZw9OG0aTgRoIQpZmfBTCmh_KAs" />
-    <link rel="icon" type="image/x-icon" href="/media/{{site_info.logo}}"">
-    <!-- Css Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link href="{% static 'home/styles/bootstrap.min.css' %}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.css" rel="stylesheet">
     <link href="{% static 'home/styles/elegant-icons.css' %}" rel="stylesheet">
@@ -25,47 +52,95 @@
     <link href="{% static 'home/styles/slicknav.min.css' %}" rel="stylesheet">
     <link href="{% static 'home/styles/style.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.3/tiny-slider.css">
-	{% block 'canonical' %}{%endblock %}
 
-	<script async src="https://www.googletagmanager.com/gtag/js?id=AW-686115240"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- LocalBusiness Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "{{ site_info.name|title }}",
+        "url": "https://www.vitafoamabuja.com.ng",
+        "telephone": "{{ site_info.mobile_1 }}",
+        "email": "{{ site_info.email }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ site_info.address }}",
+            "addressLocality": "Abuja",
+            "addressRegion": "FCT",
+            "addressCountry": "NG"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 9.0579,
+            "longitude": 7.4951
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+                "opens": "08:00",
+                "closes": "18:00"
+            }
+        ],
+        "sameAs": [
+            "https://wa.me/{{ site_info.whatsapp }}"
+        ]
+    }
+    </script>
 
-  gtag('config', 'AW-686115240');
-  gtag('config', 'AW-777099017');
-</script>
+    <!-- WebSite Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "{{ site_info.name|title }}",
+        "url": "https://www.vitafoamabuja.com.ng",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://www.vitafoamabuja.com.ng/shop/search/{search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2YRJ2W0DSR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Page-specific schema block -->
+    {% block 'schema' %}{% endblock %}
 
-  gtag('config', 'G-2YRJ2W0DSR');
-</script>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-686115240"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-686115240');
+        gtag('config', 'AW-777099017');
+    </script>
 
-<!-- Event snippet for purchase conversion conversion page -->
-{% block 'conversion_tag' %}{%endblock %}
-	<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '612098064422391');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2YRJ2W0DSR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2YRJ2W0DSR');
+    </script>
+
+    <!-- Meta Pixel -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '612098064422391');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"/></noscript>
+
+    {% block 'conversion_tag' %}{% endblock %}
 </head>
 
 <body>
@@ -140,10 +215,9 @@ src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"
                 <div class="col-lg-3 col-md-6 col-sm-6">
                     <div class="footer__about">
                         <div class="footer__logo">
-                            <a href="#"><img src="img/footer-logo.png" alt=""></a>
+                            <a href="/"><img src="/media/{{ site_info.logo }}" alt="{{ site_info.name }} logo" style="height:60px"></a>
                         </div>
-                        <p>We supply quality vitafoam mattress in abuja and environs.</p>
-                        <a href="#"><img src="img/payment.png" alt=""></a>
+                        <p>We supply quality Vitafoam mattresses in Abuja and environs. Same day delivery available.</p>
                     </div>
                 </div>
                 <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
@@ -151,7 +225,7 @@ src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"
                         <h6>Shopping</h6>
                         <ul>
                             {% for cat in five_cate_list %}
-                            <li><a href="{% url 'shop' cat.title %}">{{cat.title|capfirst}}</a></li>
+                            <li><a href="{% url 'shop' cat.title %}">{{ cat.title|capfirst }}</a></li>
                             {% endfor %}
                         </ul>
                     </div>
@@ -161,41 +235,46 @@ src="https://www.facebook.com/tr?id=612098064422391&ev=PageView&noscript=1"
                         <h6>Links</h6>
                         <ul>
                             <li><a href="{% url 'home' %}">Home</a></li>
-                            <li><a href="{% url 'about' %}">About us</a></li>
-                            <li><a href="{% url 'contact' %}">Contact us</a></li>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'contact' %}">Contact Us</a></li>
                             <li><a href="{% url 'shop' 'all' %}">Shop Now</a></li>
+                            <li><a href="{% url 'blog' %}">Blog</a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
                     <div class="footer__widget">
-                        <h6>Call Now</h6>
-                        <div class="footer__newslatter">
-			<ul>
-                  		<li><a href="tel:{{site_info.mobile_1}}">{{site_info.mobile_1}}</a></li>
-			</ul>
-
-                        </div>
+                        <h6>Contact Us</h6>
+                        <ul>
+                            {% if site_info.mobile_1 %}
+                            <li><a href="tel:{{ site_info.mobile_1 }}">📞 {{ site_info.mobile_1 }}</a></li>
+                            {% endif %}
+                            {% if site_info.mobile_2 %}
+                            <li><a href="tel:{{ site_info.mobile_2 }}">📞 {{ site_info.mobile_2 }}</a></li>
+                            {% endif %}
+                            {% if site_info.email %}
+                            <li><a href="mailto:{{ site_info.email }}">✉️ {{ site_info.email }}</a></li>
+                            {% endif %}
+                            {% if site_info.whatsapp %}
+                            <li><a href="https://wa.me/{{ site_info.whatsapp }}" target="_blank">💬 WhatsApp Us</a></li>
+                            {% endif %}
+                            {% if site_info.address %}
+                            <li>📍 {{ site_info.address }}</li>
+                            {% endif %}
+                        </ul>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <div class="footer__copyright__text">
-                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                        <p>Copyright ©
-                            <script>
-                                document.write(new Date().getFullYear());
-                            </script>2020
-                            All rights reserved | This template is made with <i class="fa fa-heart-o"
-                            aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-                        </p>
-                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> {{ site_info.name|title }}. All rights reserved. | Powered by <a href="https://balablutech.com" target="_blank" style="color:orange">Balablu Tech Limited</a></p>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
+    <!-- Footer Section End -->
     <!-- Footer Section End -->
 
     <!-- Search Begin -->

@@ -1,11 +1,59 @@
 {% extends 'home/layout.html' %}
 {% load static %}
 {% load humanize %}
-{% block 'canonical' %}
-	<link rel="canonical" href="{% url 'shop-detail' variant.slug variant.id %}
-">
 
- {%endblock %}
+{% block 'page_title' %}{{ variant.product.seo_title|default:variant.product.name }} in Abuja | Buy Original Vitafoam{% endblock %}
+{% block 'page_description' %}{{ variant.product.seo_description|default:variant.product.description|striptags|truncatechars:160 }}{% endblock %}
+{% block 'page_keywords' %}{{ variant.product.name }} abuja, buy {{ variant.product.name }} abuja, vitafoam {{ variant.product.name|lower }} abuja{% endblock %}
+
+{% block 'canonical' %}
+<link rel="canonical" href="https://www.vitafoamabuja.com.ng/shop/product/{{ variant.slug }}/{{ variant.id }}/detail">
+{% endblock %}
+
+{% block 'og_type' %}product{% endblock %}
+{% block 'og_title' %}{{ variant.product.seo_title|default:variant.product.name }} in Abuja | Buy Original Vitafoam{% endblock %}
+{% block 'og_description' %}{{ variant.product.seo_description|default:variant.product.description|striptags|truncatechars:160 }}{% endblock %}
+{% block 'og_image' %}https://www.vitafoamabuja.com.ng/media/{{ variant.product.image }}{% endblock %}
+{% block 'og_url' %}https://www.vitafoamabuja.com.ng/shop/product/{{ variant.slug }}/{{ variant.id }}/detail{% endblock %}
+
+{% block 'twitter_title' %}{{ variant.product.seo_title|default:variant.product.name }} in Abuja{% endblock %}
+{% block 'twitter_description' %}{{ variant.product.seo_description|default:variant.product.description|striptags|truncatechars:160 }}{% endblock %}
+{% block 'twitter_image' %}https://www.vitafoamabuja.com.ng/media/{{ variant.product.image }}{% endblock %}
+
+{% block 'schema' %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{ variant.product.name }}",
+    "description": "{{ variant.product.seo_description|default:variant.product.description|striptags|truncatechars:200 }}",
+    "image": "https://www.vitafoamabuja.com.ng/media/{{ variant.product.image }}",
+    "brand": {
+        "@type": "Brand",
+        "name": "Vitafoam"
+    },
+    "offers": {
+        "@type": "Offer",
+        "priceCurrency": "NGN",
+        "price": "{{ variant.price|floatformat:0 }}",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+            "@type": "Organization",
+            "name": "{{ site_info.name|title }}"
+        }
+    },
+    "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.vitafoamabuja.com.ng"},
+            {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://www.vitafoamabuja.com.ng/shop/all"},
+            {"@type": "ListItem", "position": 3, "name": "{{ variant.product.name }}", "item": "https://www.vitafoamabuja.com.ng/shop/product/{{ variant.slug }}/{{ variant.id }}/detail"}
+        ]
+    }
+}
+</script>
+{% endblock %}
+
 {% block 'main' %}
  <!-- Shop Details Section Begin -->
     <section class="shop-details">
