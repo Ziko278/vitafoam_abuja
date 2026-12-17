@@ -57,7 +57,7 @@ class StaticSitemap(Sitemap):
     priority = 0.5
 
     def items(self):
-        return ['/', '/shop/all', '/about', '/contact-us', '/blog/', '/buy-right/guide']
+        return ['/', '/shop/all', '/about', '/contact-us', '/return-policy', '/blog/', '/buy-right/guide']
 
     def location(self, item):
         return item

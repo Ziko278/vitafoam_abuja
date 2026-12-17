@@ -13,6 +13,7 @@ urlpatterns = [
     path('shop/product/<slug:slug>/<int:pk>/detail', ShopDetailView.as_view(), name='shop-detail'),
     path('about', AboutPageView.as_view(), name='about'),
     path('contact-us', ContactView.as_view(), name='contact'),
+    path('return-policy', ReturnPolicyView.as_view(), name='return_policy'),
     path('message/send', send_admin_mail, name='send_admin_mail'),
     path('blog/', BlogHomeView.as_view(), name='blog'),
     path('blog/<str:slug>', BlogDetailView.as_view(), name='blog_detail'),

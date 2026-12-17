@@ -127,6 +127,10 @@ class AboutPageView(TemplateView):
     template_name = 'home/about.html'
 
 
+class ReturnPolicyView(TemplateView):
+    template_name = 'home/return_policy.html'
+
+
 class ContactView(TemplateView):
     template_name = 'home/contact.html'
 
